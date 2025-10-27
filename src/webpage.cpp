@@ -129,10 +129,47 @@ const char *webpage = R"html(
         />
       </div>
 
+      <!--Servo Angle Controls-->
+      <div style="grid-row: 3; grid-column: 1 / span 3; text-align: center">
+        <h3>Angulos del Servo</h3>
+        <div style="display: flex; justify-content: space-around; margin-top: 10px">
+          <div>
+            <label>Izquierda:</label>
+            <input
+              type="range"
+              min="0"
+              max="180"
+              value="45"
+              onchange='makeAjaxCall("changeServoLeft?angle=" + this.value)'
+            />
+          </div>
+          <div>
+            <label>Centro:</label>
+            <input
+              type="range"
+              min="0"
+              max="180"
+              value="90"
+              onchange='makeAjaxCall("changeServoCenter?angle=" + this.value)'
+            />
+          </div>
+          <div>
+            <label>Derecha:</label>
+            <input
+              type="range"
+              min="0"
+              max="180"
+              value="135"
+              onchange='makeAjaxCall("changeServoRight?angle=" + this.value)'
+            />
+          </div>
+        </div>
+      </div>
+
       <!--Forward-->
       <div
         class="align-items-start justify-content-center"
-        style="grid-column: 2; grid-row: 3; text-align: center"
+        style="grid-column: 2; grid-row: 4; text-align: center"
       >
         <div class="">
           <button
@@ -162,7 +199,7 @@ const char *webpage = R"html(
       <!--Reverse-->
       <div
         class="align-items-end justify-content-center"
-        style="grid-column: 2; grid-row: 5; text-align: center"
+        style="grid-column: 2; grid-row: 6; text-align: center"
       >
         <div class="">
           <button
@@ -190,7 +227,7 @@ const char *webpage = R"html(
       </div>
 
       <!--TurnLeft-->
-      <div class="" style="grid-row: 4; grid-column: 1; text-align: end">
+      <div class="" style="grid-row: 5; grid-column: 1; text-align: end">
         <button
           id="left"
           type="button"
@@ -215,7 +252,7 @@ const char *webpage = R"html(
       </div>
 
       <!--TurnRight-->
-      <div class="" style="grid-row: 4; grid-column: 3; text-align: start">
+      <div class="" style="grid-row: 5; grid-column: 3; text-align: start">
         <button
           id="right"
           type="button"
